@@ -29,7 +29,7 @@ node -v
 ## Setup
 ```zsh
 rm -rf "$HOME/Projects"
-git clone https://github.com/metodejjanota/dotfiles.git "$HOME/Projects/dotfiles"
+git clone https://github.com/metodejjanota/dotfiles.git "$HOME/Projects/personal/dotfiles"
 ```
 
 ```zsh
@@ -38,8 +38,8 @@ mkdir -p "$HOME/.config"
 ```
 
 ```zsh
-cd ~/Projects/dotfiles
-stow --target="$HOME/.config" .config
+cd ~/Projects/personal/dotfiles
+stow --ignore='\.DS_Store' --target="$HOME/.config" .config
 stow --target="$HOME" zsh
 ```
 
