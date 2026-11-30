@@ -28,12 +28,11 @@ node -v
 
 ## Setup
 ```zsh
-rm -rf "$HOME/Projects"
+mkdir -p "$HOME/Projects/personal"
 git clone https://github.com/metodejjanota/dotfiles.git "$HOME/Projects/personal/dotfiles"
 ```
 
 ```zsh
-rm -rf "$HOME/.config"
 mkdir -p "$HOME/.config"
 ```
 
