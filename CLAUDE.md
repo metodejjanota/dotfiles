@@ -1,9 +1,2 @@
-@../skills/CLAUDE.md
-
-# dotfiles
-
-The owner's macOS setup. `README.md` is the install guide; `.config/` is linked into `~/.config` and `zsh/` into `~` with GNU Stow (`stow --ignore='\.DS_Store' --target="$HOME/.config" .config`, `stow --target="$HOME" zsh`).
-
-- Every file here is live on the owner's machine through a symlink: a change takes effect at once. Say what will change before editing, and never delete or move a linked folder without a yes.
-- After moving the repo or adding a folder, re-run stow and check that `~/.config` and `~/.zshrc` links resolve.
-- No secrets, tokens or machine-specific private paths in committed files.
+@../skills/AGENTS.md
+@AGENTS.md
