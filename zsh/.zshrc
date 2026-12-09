@@ -1,8 +1,14 @@
-eval "$(starship init zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh --shims)"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && source "/opt/homebrew/opt/nvm/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+typeset -U path PATH
+path=("$HOME/.local/bin" "${path[@]}")
+
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+brew_prefix="$HOMEBREW_PREFIX"
+if [[ -z "$brew_prefix" ]] && (( $+commands[brew] )); then
+    brew_prefix="$(brew --prefix)"
+fi
 
 HISTFILE=~/.zsh_history
 HISTSIZE=5000
@@ -19,17 +25,18 @@ setopt NO_BEEP
 bindkey '^P' up-history
 bindkey '^N' down-history
 
-ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
-[ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
-source "${ZINIT_HOME}/zinit.zsh"
-
-zinit light zsh-users/zsh-autosuggestions
-zinit light zsh-users/zsh-syntax-highlighting
-
 autoload -Uz +X compinit && compinit
 
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' menu select
 
-neofetch
+if [[ -t 0 && -o zle ]] && (( $+commands[fzf] )); then
+    source <(fzf --zsh)
+fi
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+
+[[ -s "${brew_prefix}/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
+    source "${brew_prefix}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[[ -s "${brew_prefix}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
+    source "${brew_prefix}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+unset brew_prefix
