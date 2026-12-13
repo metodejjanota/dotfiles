@@ -1,7 +1,8 @@
 {
   "extraKnownMarketplaces": {
     "metodejjanota": {
-      "source": { "source": "github", "repo": "metodejjanota/skills", "ref": "main" }
+      "source": { "source": "github", "repo": "metodejjanota/skills", "ref": "main" },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
