@@ -10,6 +10,7 @@ brew "fastfetch"
 brew "fd"
 brew "felixkratz/formulae/borders", trusted: true
 brew "fzf"
+brew "gh"
 brew "git"
 brew "lazydocker"
 brew "lazygit"
