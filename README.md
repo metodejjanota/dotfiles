@@ -31,6 +31,16 @@ Start JankyBorders as a login service after linking its configuration:
 brew services start borders
 ```
 
+## Tuna
+
+Tuna reads its configuration from `~/Library/Application Support/Tuna` until you point it at the linked folder:
+
+1. Open Tuna settings and go to General.
+2. Turn on Use custom config folder.
+3. Click Choose Config Folder and pick `~/.config/tuna` (press `Cmd+Shift+.` to show hidden folders).
+
+The folder holds `config.toml` and the `Prompts` used by AI Prompts and dictation clean-up.
+
 ## Node and pnpm
 
 Install the default Node version from the linked mise configuration. Corepack selects the pnpm version specified by a project's `packageManager` field.
