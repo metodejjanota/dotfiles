@@ -37,6 +37,8 @@ cd "$HOME/Projects/personal/dotfiles"
 
 Open a new terminal afterwards to load the shell setup.
 
+Clone the sibling repositories (`skills`, `second-brain`) into `~/Projects/personal` as well, and open agent sessions from `~/Projects/personal` or a repository in it, so the shared workspace rules and the Second Brain load.
+
 ## Tuna
 
 `~/.config/tuna` holds `config.toml` and the `Prompts` used by AI Prompts and dictation clean-up. `install.sh` sets it as Tuna's custom config folder, the same as General → Use custom config folder in Tuna's settings. Change settings in Tuna as usual: it writes them to this folder, so review and commit the diff.

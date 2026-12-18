@@ -8,3 +8,5 @@ The owner's macOS setup. `README.md` is the install guide and `install.sh` runs 
 - After moving the repo or adding a folder, run `./install.sh` (try `--dry-run` first) and check that `~/.config` and `~/.zshrc` links resolve.
 - No secrets, tokens or machine-specific private paths in committed files.
 - An app that needs a setting to read its linked config gets that setting in `install.sh`, not as manual steps in `README.md`.
+- Agent shells load no profile, so `node`, `npm` and `pnpm` are missing there: run them through `mise exec --` or put `~/.local/share/mise/shims` and `~/.local/bin` first on `PATH`.
+- Run `sh scripts/check.sh` after changing `install.sh`; the `Validate` workflow runs the same command on a macOS runner.

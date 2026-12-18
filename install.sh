@@ -88,11 +88,21 @@ if ! (( $+commands[stow] )); then
     print -u2 "stow is not installed. Check the Brewfile step above."
     exit 1
   fi
-elif ! "${stow_config[@]}" --simulate 2>/dev/null || ! "${stow_zsh[@]}" --simulate 2>/dev/null; then
-  "${stow_config[@]}" --simulate || true
-  "${stow_zsh[@]}" --simulate || true
-  print -u2 "\nStow found existing files in the way. Back them up outside ~/.config and ~, then run this script again."
-  exit 1
+else
+  # Stow refuses a missing target folder; a folder that does not exist yet has no conflicts.
+  conflicts=false
+  if [[ -d $HOME/.config ]] && ! "${stow_config[@]}" --simulate 2>/dev/null; then
+    "${stow_config[@]}" --simulate || true
+    conflicts=true
+  fi
+  if ! "${stow_zsh[@]}" --simulate 2>/dev/null; then
+    "${stow_zsh[@]}" --simulate || true
+    conflicts=true
+  fi
+  if $conflicts; then
+    print -u2 "\nStow found existing files in the way. Back them up outside ~/.config and ~, then run this script again."
+    exit 1
+  fi
 fi
 run "${stow_config[@]}"
 run "${stow_zsh[@]}"
