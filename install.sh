@@ -97,6 +97,35 @@ fi
 run "${stow_config[@]}"
 run "${stow_zsh[@]}"
 
+step "Tuna config folder"
+# Tuna keeps config.toml and Prompts in Application Support unless these
+# preferences point it at a custom folder. It rewrites its preferences when it
+# quits, so it is stopped before the change and started again afterwards.
+tuna_dir=$HOME/.config/tuna
+tuna_prefs=com.brnbw.Tuna
+if [[ ! -d /Applications/Tuna.app ]]; then
+  note "Tuna is not installed."
+elif [[ $(defaults read $tuna_prefs ConfigSyncUsesCustomFolder 2>/dev/null) == 1 &&
+        $(defaults read $tuna_prefs ConfigSyncCustomFolderPath 2>/dev/null) == $tuna_dir ]]; then
+  note "Tuna reads ${tuna_dir/#$HOME/~}."
+else
+  tuna_running=false
+  pgrep -qx Tuna && tuna_running=true
+  if $tuna_running; then
+    run osascript -e 'quit app "Tuna"'
+    if ! $dry_run; then
+      for _ in {1..50}; do pgrep -qx Tuna || break; sleep 0.1; done
+      if pgrep -qx Tuna; then
+        print -u2 "Tuna did not quit. Quit it and run this script again."
+        exit 1
+      fi
+    fi
+  fi
+  run defaults write $tuna_prefs ConfigSyncUsesCustomFolder -bool true
+  run defaults write $tuna_prefs ConfigSyncCustomFolderPath -string "$tuna_dir"
+  $tuna_running && run open -a Tuna
+fi
+
 step "JankyBorders"
 if pgrep -qx borders; then
   note "Already running."
@@ -125,9 +154,10 @@ path=("$HOME/.local/bin" "${path[@]}")'
 if [[ -e $zprofile ]] && grep -qF 'brew shellenv' "$zprofile"; then
   note "Homebrew setup is present."
 elif $dry_run; then
-  note "would add: $brew_line"
+  note "would add at the top: $brew_line"
 else
-  print -r -- "$brew_line" >> "$zprofile"
+  # At the top, so the PATH entries added below it still come first.
+  print -r -- "$brew_line" | cat - "$zprofile" > "$zprofile.tmp" && mv "$zprofile.tmp" "$zprofile"
   note "Added the Homebrew setup."
 fi
 if [[ -e $zprofile ]] && grep -qF 'mise activate zsh' "$zprofile"; then
@@ -176,7 +206,11 @@ for tool in node pnpm fzf zoxide fastfetch tree-sitter gh; do
   fi
 done
 docker compose version >/dev/null 2>&1 && note "docker compose: ok" || { note "docker compose: not found"; failed=1 }
-for link in $HOME/.config/nvim $HOME/.config/wezterm $HOME/.zshrc; do
+if [[ -d /Applications/Tuna.app ]]; then
+  [[ $(defaults read $tuna_prefs ConfigSyncCustomFolderPath 2>/dev/null) == $tuna_dir ]] &&
+    note "Tuna config folder: ok" || { note "Tuna config folder: not set"; failed=1 }
+fi
+for link in $HOME/.config/nvim $HOME/.config/wezterm $HOME/.config/tuna $HOME/.zshrc; do
   [[ -L $link && -e $link ]] && note "${link/#$HOME/~}: ok" || { note "${link/#$HOME/~}: not linked"; failed=1 }
 done
 

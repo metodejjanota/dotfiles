@@ -7,3 +7,4 @@ The owner's macOS setup. `README.md` is the install guide and `install.sh` runs 
 - Every file here is live on the owner's machine through a symlink: a change takes effect at once. Say what will change before editing, and never delete or move a linked folder without a yes.
 - After moving the repo or adding a folder, run `./install.sh` (try `--dry-run` first) and check that `~/.config` and `~/.zshrc` links resolve.
 - No secrets, tokens or machine-specific private paths in committed files.
+- An app that needs a setting to read its linked config gets that setting in `install.sh`, not as manual steps in `README.md`.

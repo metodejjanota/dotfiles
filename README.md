@@ -23,11 +23,12 @@ cd "$HOME/Projects/personal/dotfiles"
 1. Installs the [Brewfile](Brewfile) packages without upgrading installed ones.
 2. Removes broken links in `~/.config` and `~` that point into a previous dotfiles checkout.
 3. Links `.config/` into `~/.config` and `zsh/` into `~` with GNU Stow. If a real file is in the way, it stops and changes nothing. Back up the existing file outside the Stow target, review its settings, and run the script again. Keep personal settings in a local file outside this public repository.
-4. Starts JankyBorders as a login service.
-5. Installs Node from the linked mise configuration and enables pnpm through Corepack.
-6. Adds the Homebrew setup, the mise shims and `~/.local/bin` to `~/.zprofile`, so non-interactive login shells find them too.
-7. Adds Homebrew's Docker CLI plugin directory to `cliPluginsExtraDirs` in `~/.docker/config.json` (or `$DOCKER_CONFIG`), keeping the existing settings, so `docker compose` works.
-8. Checks the packages, tools and links.
+4. Points Tuna at the linked `~/.config/tuna` folder (its custom config folder setting), quitting and reopening Tuna if it is running.
+5. Starts JankyBorders as a login service.
+6. Installs Node from the linked mise configuration and enables pnpm through Corepack.
+7. Adds the Homebrew setup (at the top), the mise shims and `~/.local/bin` to `~/.zprofile`, so non-interactive login shells find them too.
+8. Adds Homebrew's Docker CLI plugin directory to `cliPluginsExtraDirs` in `~/.docker/config.json` (or `$DOCKER_CONFIG`), keeping the existing settings, so `docker compose` works.
+9. Checks the packages, tools and links.
 
 | Option | Effect |
 | --- | --- |
@@ -38,13 +39,7 @@ Open a new terminal afterwards to load the shell setup.
 
 ## Tuna
 
-Tuna reads its configuration from `~/Library/Application Support/Tuna` until you point it at the linked folder:
-
-1. Open Tuna settings and go to General.
-2. Turn on Use custom config folder.
-3. Click Choose Config Folder and pick `~/.config/tuna` (press `Cmd+Shift+.` to show hidden folders).
-
-The folder holds `config.toml` and the `Prompts` used by AI Prompts and dictation clean-up.
+`~/.config/tuna` holds `config.toml` and the `Prompts` used by AI Prompts and dictation clean-up. `install.sh` sets it as Tuna's custom config folder, the same as General → Use custom config folder in Tuna's settings. Change settings in Tuna as usual: it writes them to this folder, so review and commit the diff.
 
 ## Node and pnpm
 
