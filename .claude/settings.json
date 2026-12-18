@@ -5,10 +5,20 @@
       "autoUpdate": true
     }
   },
+  "permissions": {
+    "deny": [
+      "Skill(second-brain:agenda)",
+      "Skill(second-brain:event)",
+      "Skill(second-brain:task)",
+      "Skill(second-brain:reminder)",
+      "Skill(second-brain:mail-fetch)",
+      "Skill(second-brain:mail-actions)",
+      "Skill(second-brain:subscriptions)",
+      "Skill(second-brain:spending)"
+    ]
+  },
   "enabledPlugins": {
-    "general@metodejjanota": true,
     "code@metodejjanota": true,
-    "writing@metodejjanota": true,
-    "kb@metodejjanota": true
+    "second-brain@metodejjanota": true
   }
 }
